@@ -47,6 +47,7 @@ export type ReviewBackupFixture =
   | 'chu-khong-net.json'
   | 'chu-la.json'
   | 'chu-trung.json'
+  | 'on-tap-den-han.json'
   | 'the-nihao.json'
   | 'the-sai-chieu.json'
   | 'the-trung.json'
