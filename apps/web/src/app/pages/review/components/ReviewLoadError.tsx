@@ -1,8 +1,7 @@
-import type { Ref } from 'react';
+import { useId, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
-import { ROUTE_PATHS } from '@core/constants/app.constants';
+import { ReviewHomeLink } from './ReviewHomeLink';
 
 interface ReviewLoadErrorProps {
   onRetry: () => void;
@@ -22,12 +21,15 @@ export function ReviewLoadError({
   retryRef,
 }: ReviewLoadErrorProps) {
   const { t } = useTranslation('review');
+  const messageId = useId();
 
   return (
     <section className="flex flex-col gap-md">
       <p
         ref={messageRef}
+        id={messageId}
         role="alert"
+        aria-labelledby={messageId}
         tabIndex={-1}
         className="review-error p-md"
       >
@@ -43,9 +45,7 @@ export function ReviewLoadError({
         >
           {t('retry')}
         </button>
-        <Link className="btn btn-secondary" to={ROUTE_PATHS.home}>
-          {t('backHome')}
-        </Link>
+        <ReviewHomeLink className="btn btn-secondary" />
       </div>
     </section>
   );

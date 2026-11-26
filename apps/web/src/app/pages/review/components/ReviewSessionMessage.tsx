@@ -1,8 +1,6 @@
-import type { Ref } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { useId, type Ref } from 'react';
 
-import { ROUTE_PATHS } from '@core/constants/app.constants';
+import { ReviewHomeLink } from './ReviewHomeLink';
 
 interface ReviewSessionMessageProps {
   message: string;
@@ -17,21 +15,21 @@ export function ReviewSessionMessage({
   message,
   messageRef,
 }: ReviewSessionMessageProps) {
-  const { t } = useTranslation('review');
+  const messageId = useId();
 
   return (
     <section className="flex flex-col gap-md">
       <p
         ref={messageRef}
+        id={messageId}
         role="status"
+        aria-labelledby={messageId}
         tabIndex={-1}
         className="review-message"
       >
         {message}
       </p>
-      <Link className="btn btn-primary self-start" to={ROUTE_PATHS.home}>
-        {t('backHome')}
-      </Link>
+      <ReviewHomeLink className="btn btn-primary self-start" />
     </section>
   );
 }
