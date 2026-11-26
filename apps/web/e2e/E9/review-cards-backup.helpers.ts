@@ -44,6 +44,7 @@ import {
 /** File mẫu nằm ở `e2e/E9/fixtures/progress-backup/` (design D10). */
 export type ReviewBackupFixture =
   | 'ban-truoc-s9-1.json'
+  | 'chi-the-tu-la.json'
   | 'chu-khong-net.json'
   | 'chu-la.json'
   | 'chu-trung.json'
