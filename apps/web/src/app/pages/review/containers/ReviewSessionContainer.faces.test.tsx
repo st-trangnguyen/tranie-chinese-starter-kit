@@ -159,3 +159,34 @@ describe('ReviewSessionContainer — công tắc "Hiện pinyin"', () => {
     expect(screen.getByText('nǐ hǎo')).toBeInTheDocument();
   });
 });
+
+describe('ReviewSessionContainer — audio không phát được', () => {
+  it('S9.2-AC1 Thẻ chiều nghe khi audio không phát được: should announce "Không phát được audio." on "Nghe" and still allow "Hiện đáp án" then "Khó" to reach "Thẻ 2 / 2"', async () => {
+    const user = userEvent.setup();
+    await seedReviewCards([
+      newCard('你好', 'listening', CREATED_AT),
+      newCard('人', 'listening', CREATED_AT),
+    ]);
+    fakeAudio.playError = new Error('NotAllowedError');
+
+    openRoute('/review-session');
+
+    expect(await screen.findByText('Thẻ 1 / 2')).toBeInTheDocument();
+    const listenButton = screen.getByRole('button', { name: 'Nghe' });
+
+    await user.click(listenButton);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Không phát được audio.',
+    );
+    expect(listenButton).toBeEnabled();
+
+    await user.click(screen.getByRole('button', { name: 'Hiện đáp án' }));
+    await user.click(await screen.findByRole('button', { name: 'Khó' }));
+
+    expect(await screen.findByText('Thẻ 2 / 2')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Hiện đáp án' }),
+    ).toBeInTheDocument();
+  });
+});

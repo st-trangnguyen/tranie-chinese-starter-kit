@@ -95,6 +95,14 @@ export const seedReviewCards = async (
   db.close();
 };
 
+/** Mọi thẻ đang lưu trong DB mặc định của app, đọc qua `DexieProgressStore.getAllCards` (phía test). */
+export const readReviewCards = async (): Promise<ReviewCard[]> => {
+  const db = createDatabase();
+  const cards = await new DexieProgressStore(db).getAllCards();
+  db.close();
+  return cards;
+};
+
 /** Cài đặt của người học chỉ còn `DEFAULT_SETTINGS` ghi đè bởi `patch` (như `seedSettings` của test bài). */
 export const seedReviewSettings = async (
   patch: Partial<Settings>,
