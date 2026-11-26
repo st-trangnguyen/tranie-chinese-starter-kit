@@ -65,6 +65,8 @@ export interface ProgressStore {
    * Thẻ đã có giữ nguyên trạng thái và lịch ôn. Lỗi thì reject, không thẻ nào được ghi.
    */
   addNewCards(cards: readonly ReviewCard[]): Promise<void>;
+  /** Ghi đè một thẻ (khóa `reviewCardId(wordId, facet)`) sau khi chấm (S9.2, design D3). */
+  saveCard(card: ReviewCard): Promise<void>;
   /** Mọi chữ Hán đã viết xong (có gợi ý) hợp lệ; dòng hỏng bị bỏ qua (S9.1). */
   getWrittenCharacters(): Promise<string[]>;
   /** Ghi nhận chữ đã viết xong; viết lại không tạo dòng mới (S9.1). */

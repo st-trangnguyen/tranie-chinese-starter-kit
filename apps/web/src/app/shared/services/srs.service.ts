@@ -1,10 +1,7 @@
-import { createEmptyCard, State } from 'ts-fsrs';
-
 import {
   hanCharacterSchema,
   reviewCardId,
   type CardFacet,
-  type CardState,
   type Exercise,
   type Lesson,
   type ReviewCard,
@@ -25,15 +22,12 @@ import type {
   LessonCardPlanInput,
   WritingCardPlanInput,
 } from '@shared/models/review-card.model';
+import {
+  createEmptyFsrsCard,
+  fromFsrsCard,
+} from '@shared/utils/fsrs-card.utils';
 import { summarizeSession } from '@shared/utils/lesson-session.utils';
-
-/** Trạng thái số của `ts-fsrs` → chuỗi lưu trong `ReviewCard`. */
-const CARD_STATE_BY_FSRS_STATE: Record<State, CardState> = {
-  [State.New]: 'new',
-  [State.Learning]: 'learning',
-  [State.Review]: 'review',
-  [State.Relearning]: 'relearning',
-};
+import { collectLessonWordIds } from '@shared/utils/lesson-words.utils';
 
 /** Lỗi của use case tạo thẻ khi xong bài (đọc hoặc ghi thất bại). */
 const CREATE_CARDS_FAILED_MESSAGE = 'Không tạo được thẻ ôn tập.';
@@ -97,13 +91,7 @@ export class SrsService {
 
   // Rule: từ của bài được tạo thẻ (bảng "Từ nào của bài được tạo thẻ").
   collectLessonWordIds(exercises: readonly Exercise[]): string[] {
-    const wordIds = exercises.flatMap((exercise) => {
-      if (exercise.kind === 'sound-pair') {
-        return [...exercise.wordIds];
-      }
-      return exercise.wordId === undefined ? [] : [exercise.wordId];
-    });
-    return [...new Set(wordIds)];
+    return collectLessonWordIds(exercises);
   }
 
   // Rule: chữ Hán của một từ, giữ thứ tự, bỏ trùng; ký tự không phải chữ Hán bị bỏ.
@@ -148,20 +136,7 @@ export class SrsService {
 
   // Rule: thẻ "mới" của một chiều của từ, đến hạn ngay lúc tạo, chưa ôn (không có lastReview).
   createNewCard(wordId: string, facet: CardFacet, now: number): ReviewCard {
-    const card = createEmptyCard(new Date(now));
-    return {
-      wordId,
-      facet,
-      state: CARD_STATE_BY_FSRS_STATE[card.state],
-      due: card.due.getTime(),
-      stability: card.stability,
-      difficulty: card.difficulty,
-      elapsedDays: 0,
-      scheduledDays: card.scheduled_days,
-      learningSteps: card.learning_steps,
-      reps: card.reps,
-      lapses: card.lapses,
-    };
+    return fromFsrsCard(wordId, facet, createEmptyFsrsCard(now));
   }
 
   // Rule: thẻ cho bài vừa xong: nghĩa + nghe cho mọi từ của bài; viết cho từ có trong nội dung
