@@ -21,3 +21,9 @@ export type ReviewSession =
   | { status: 'no-cards' }
   | { status: 'none-due' }
   | { status: 'ready'; items: readonly ReviewItem[] };
+
+/** Bộ đếm "Thẻ x / y" của mặt hỏi: `position` tính từ 1, `total` là số thẻ của phiên. */
+export interface ReviewCounter {
+  position: number;
+  total: number;
+}

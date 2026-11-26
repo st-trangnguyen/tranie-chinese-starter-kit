@@ -1,0 +1,36 @@
+/* Màn ôn tập — S9.2 (design D9). Chỉ token semantic để tự đổi theo theme tối. */
+
+@layer components {
+  .review-title {
+    @apply text-title-lg text-fg;
+  }
+
+  /* Mặt hỏi/đáp án: vùng tabIndex={-1} nhận focus bằng script, nên viền focus dùng :focus. */
+  .review-face {
+    @apply rounded-lg border-2 border-line bg-surface text-fg;
+  }
+
+  .review-face:focus {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  .review-counter {
+    @apply text-body-sm text-fg-muted;
+  }
+
+  .review-hanzi {
+    @apply text-hanzi-xl text-fg;
+  }
+
+  .review-answer-title {
+    @apply text-title text-fg;
+  }
+
+  .review-pinyin {
+    @apply text-fg-muted;
+  }
+
+  .review-meaning {
+    @apply text-title text-fg;
+  }
+}

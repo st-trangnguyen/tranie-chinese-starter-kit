@@ -12,6 +12,7 @@ export const I18N_NAMESPACES = [
   'stroke-order',
   'writing-practice',
   'settings',
+  'review',
 ] as const;
 
 i18n
