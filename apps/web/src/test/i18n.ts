@@ -6,6 +6,7 @@ import home from '@assets/i18n/vi/home.json';
 import learningPath from '@assets/i18n/vi/learning-path.json';
 import lesson from '@assets/i18n/vi/lesson.json';
 import onboarding from '@assets/i18n/vi/onboarding.json';
+import review from '@assets/i18n/vi/review.json';
 import settings from '@assets/i18n/vi/settings.json';
 import strokeOrder from '@assets/i18n/vi/stroke-order.json';
 import writingPractice from '@assets/i18n/vi/writing-practice.json';
@@ -28,6 +29,7 @@ testI18n.use(initReactI18next).init({
     'writing-practice',
     'home',
     'settings',
+    'review',
   ],
   defaultNS: 'common',
   resources: {
@@ -40,6 +42,7 @@ testI18n.use(initReactI18next).init({
       'writing-practice': writingPractice,
       home,
       settings,
+      review,
     },
   },
   interpolation: { escapeValue: false },
