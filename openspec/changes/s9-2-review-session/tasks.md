@@ -56,30 +56,30 @@ Test Phần 3 dùng `openReviewService(lessons)` của `src/test/review-session.
 
 ## 5. Nút "Ôn tập" trên Trang chủ (design D2)
 
-- [ ] 5.1 RED: viết test fail cho `S9.2-AC1 Mở màn ôn tập từ Trang chủ` — Testing Library, `pages/home/containers/HomeContainer.review.test.tsx`: bấm link "Ôn tập" → pathname `/review-session` (route thật qua `@test/stroke-order-route` `openRoute` hoặc `LocationProbe`); kiểm: fail vì chưa có nút
-- [ ] 5.2 GREEN: implement `S9.2-AC1 Mở màn ôn tập từ Trang chủ` — `ROUTE_PATHS.reviewSession`, `pages/review/review.routes.ts` + `containers/ReviewSessionContainer.tsx` (khung `<main>` + `<h1>` "Ôn tập"), thêm vào `page.routes.ts`; `assets/i18n/vi/review.json`, `home.json` `reviewLink`, đăng ký `review` ở `I18N_NAMESPACES` và `src/test/i18n.ts`; `pages/home/components/ReviewEntryLink.tsx` đặt trong `HomeContainer` trước "Xem lộ trình"; kiểm: 5.1 pass, test Trang chủ cũ vẫn pass
-- [ ] 5.3 RED: viết test fail cho `S9.2-AC1 Nút Ôn tập hiện cả khi chưa có thẻ` — Testing Library, cùng file: DB sạch, xong onboarding, nạp lộ trình lỗi lẫn bình thường → có "Ôn tập", "Vào học", "Xem lộ trình"; pass ngay thì tạm bọc nút trong điều kiện `nextLesson !== null` để thấy fail; kiểm: thấy fail
-- [ ] 5.4 GREEN: implement `S9.2-AC1 Nút Ôn tập hiện cả khi chưa có thẻ` — nút không phụ thuộc `useHome`, trả lại phần đã đảo; kiểm: 5.3 pass
-- [ ] 5.5 RED: viết test fail cho `S9.2-AC1 Mở màn ôn tập từ Trang chủ bằng bàn phím` — Testing Library, cùng file: `user.tab()` tới "Ôn tập" (sau "Vào học", trước "Xem lộ trình"), `{Enter}` → `/review-session`; viền focus kiểm ở e2e 10.2; đảo tạm thứ tự nếu pass ngay; kiểm: thấy fail
-- [ ] 5.6 GREEN: implement `S9.2-AC1 Mở màn ôn tập từ Trang chủ bằng bàn phím` — `ReviewEntryLink` là `Link` thật nên vào thứ tự Tab; viền focus dùng `:focus-visible` toàn cục của `_base.css`, không thêm CSS focus cho `.btn`; trả lại phần đã đảo; kiểm: `pnpm --filter @csk/web test:run pages/home` pass
+- [x] 5.1 RED: viết test fail cho `S9.2-AC1 Mở màn ôn tập từ Trang chủ` — Testing Library, `pages/home/containers/HomeContainer.review.test.tsx`: bấm link "Ôn tập" → pathname `/review-session` (route thật qua `@test/stroke-order-route` `openRoute` hoặc `LocationProbe`); kiểm: fail vì chưa có nút
+- [x] 5.2 GREEN: implement `S9.2-AC1 Mở màn ôn tập từ Trang chủ` — `ROUTE_PATHS.reviewSession`, `pages/review/review.routes.ts` + `containers/ReviewSessionContainer.tsx` (khung `<main>` + `<h1>` "Ôn tập"), thêm vào `page.routes.ts`; `assets/i18n/vi/review.json`, `home.json` `reviewLink`, đăng ký `review` ở `I18N_NAMESPACES` và `src/test/i18n.ts`; `pages/home/components/ReviewEntryLink.tsx` đặt trong `HomeContainer` trước "Xem lộ trình"; kiểm: 5.1 pass, test Trang chủ cũ vẫn pass
+- [x] 5.3 RED: viết test fail cho `S9.2-AC1 Nút Ôn tập hiện cả khi chưa có thẻ` — Testing Library, cùng file: DB sạch, xong onboarding, nạp lộ trình lỗi lẫn bình thường → có "Ôn tập", "Vào học", "Xem lộ trình"; pass ngay thì tạm bọc nút trong điều kiện `nextLesson !== null` để thấy fail; kiểm: thấy fail
+- [x] 5.4 GREEN: implement `S9.2-AC1 Nút Ôn tập hiện cả khi chưa có thẻ` — nút không phụ thuộc `useHome`, trả lại phần đã đảo; kiểm: 5.3 pass
+- [x] 5.5 RED: viết test fail cho `S9.2-AC1 Mở màn ôn tập từ Trang chủ bằng bàn phím` — Testing Library, cùng file: `user.tab()` tới "Ôn tập" (sau "Vào học", trước "Xem lộ trình"), `{Enter}` → `/review-session`; viền focus kiểm ở e2e 10.2; đảo tạm thứ tự nếu pass ngay; kiểm: thấy fail
+- [x] 5.6 GREEN: implement `S9.2-AC1 Mở màn ôn tập từ Trang chủ bằng bàn phím` — `ReviewEntryLink` là `Link` thật nên vào thứ tự Tab; viền focus dùng `:focus-visible` toàn cục của `_base.css`, không thêm CSS focus cho `.btn`; trả lại phần đã đảo; kiểm: `pnpm --filter @csk/web test:run pages/home` pass
 
 ## 6. Mặt hỏi và mặt đáp án (design D8, D9, D10)
 
 Test Testing Library của nhóm 6–8 render `ReviewSessionContainer` ở `/review-session` với IndexedDB thật (fake-indexeddb, nạp thẻ qua
 `DexieProgressStore.addNewCards`), `mockContentFetch` phục vụ lộ trình mẫu, `Audio` giả ở ranh giới như `ListenButton.test.tsx`.
 
-- [ ] 6.1 RED: viết test fail cho `S9.2-AC1 Thẻ chiều nghĩa hiện chữ, giấu nghĩa` — Testing Library, `pages/review/containers/ReviewSessionContainer.faces.test.tsx`: mặt hỏi có "你好", nút "Hiện đáp án", không có "nǐ hǎo", "xin chào"; kiểm: fail vì container chưa có phiên
-- [ ] 6.2 GREEN: implement `S9.2-AC1 Thẻ chiều nghĩa hiện chữ, giấu nghĩa` — `pages/review/hooks/useReviewSession.ts` (nạp phiên lúc mount, view `loading`/`reviewing`), `components/ReviewQuestionFace.tsx` (props `item`, `counter`, `onReveal`, `ref`; `ReviewCounter` trong `review.model.ts`; bộ đếm "Thẻ x / y", chiều nghĩa), `_review.css` + import `main.css`; kiểm: 6.1 pass
-- [ ] 6.3 RED: viết test fail cho `S9.2-AC1 Thẻ chiều nghe chỉ có nút Nghe` — Testing Library, cùng file: có "Nghe" và "Hiện đáp án", `Audio.play` chưa gọi, không có "你好"/"nǐ hǎo"/"xin chào"; bấm "Nghe" → phát đúng `word.audio`; kiểm: thấy fail
-- [ ] 6.4 GREEN: implement `S9.2-AC1 Thẻ chiều nghe chỉ có nút Nghe` — nhánh `listening` dùng `ListenButton`; kiểm: 6.1, 6.3 pass
-- [ ] 6.5 RED: viết test fail cho `S9.2-AC1 Thẻ chiều viết hiện nghĩa, giấu chữ` — Testing Library, cùng file: "人" chiều viết → có "người", không "人"/"rén", không khung viết; kiểm: thấy fail
-- [ ] 6.6 GREEN: implement `S9.2-AC1 Thẻ chiều viết hiện nghĩa, giấu chữ` — nhánh `writing` hiện `word.vi`; kiểm: 6.5 pass
-- [ ] 6.7 RED: viết test fail cho `S9.2-AC1 Thẻ chiều viết hiện mọi nghĩa của từ` — Testing Library, cùng file: "谢谢" chiều viết → có "cảm ơn" và "cảm ơn bạn", không "谢谢"/"xièxie"; pass ngay thì tạm chỉ hiện `vi[0]` để thấy fail; kiểm: thấy fail
-- [ ] 6.8 GREEN: implement `S9.2-AC1 Thẻ chiều viết hiện mọi nghĩa của từ` — `<ul>` mọi `vi`, trả lại phần đã đảo; kiểm: 6.5, 6.7 pass
-- [ ] 6.9 RED: viết test fail cho `S9.2-AC1 Hiện đáp án` — Testing Library, cùng file, lặp cho ba chiều: bấm "Hiện đáp án" → "你好", "nǐ hǎo", "xin chào", nút "Nghe", `Audio.play` chưa gọi, không còn "Hiện đáp án"; kiểm: thấy fail
-- [ ] 6.10 GREEN: implement `S9.2-AC1 Hiện đáp án` — `revealAnswer` trong hook, `components/ReviewAnswerFace.tsx` thay mặt hỏi; kiểm: 6.1–6.9 pass
-- [ ] 6.11 RED: viết test fail cho `S9.2-AC1 Tắt Hiện pinyin không đổi màn ôn tập` — Testing Library, cùng file: lưu `isPinyinVisible: false` rồi mở màn, hiện đáp án → vẫn có "nǐ hǎo"; pass ngay thì tạm cho `ReviewAnswerFace` đọc `usePinyinVisibility` trong `PinyinVisibilityProvider` để thấy fail; kiểm: thấy fail
-- [ ] 6.12 GREEN: implement `S9.2-AC1 Tắt Hiện pinyin không đổi màn ôn tập` — mặt đáp án luôn hiện pinyin, trả lại phần đã đảo; kiểm: 6.11 pass
+- [x] 6.1 RED: viết test fail cho `S9.2-AC1 Thẻ chiều nghĩa hiện chữ, giấu nghĩa` — Testing Library, `pages/review/containers/ReviewSessionContainer.faces.test.tsx`: mặt hỏi có "你好", nút "Hiện đáp án", không có "nǐ hǎo", "xin chào"; kiểm: fail vì container chưa có phiên
+- [x] 6.2 GREEN: implement `S9.2-AC1 Thẻ chiều nghĩa hiện chữ, giấu nghĩa` — `pages/review/hooks/useReviewSession.ts` (nạp phiên lúc mount, view `loading`/`reviewing`), `components/ReviewQuestionFace.tsx` (props `item`, `counter`, `onReveal`, `ref`; `ReviewCounter` trong `review.model.ts`; bộ đếm "Thẻ x / y", chiều nghĩa), `_review.css` + import `main.css`; kiểm: 6.1 pass
+- [x] 6.3 RED: viết test fail cho `S9.2-AC1 Thẻ chiều nghe chỉ có nút Nghe` — Testing Library, cùng file: có "Nghe" và "Hiện đáp án", `Audio.play` chưa gọi, không có "你好"/"nǐ hǎo"/"xin chào"; bấm "Nghe" → phát đúng `word.audio`; kiểm: thấy fail
+- [x] 6.4 GREEN: implement `S9.2-AC1 Thẻ chiều nghe chỉ có nút Nghe` — nhánh `listening` dùng `ListenButton`; kiểm: 6.1, 6.3 pass
+- [x] 6.5 RED: viết test fail cho `S9.2-AC1 Thẻ chiều viết hiện nghĩa, giấu chữ` — Testing Library, cùng file: "人" chiều viết → có "người", không "人"/"rén", không khung viết; kiểm: thấy fail
+- [x] 6.6 GREEN: implement `S9.2-AC1 Thẻ chiều viết hiện nghĩa, giấu chữ` — nhánh `writing` hiện `word.vi`; kiểm: 6.5 pass
+- [x] 6.7 RED: viết test fail cho `S9.2-AC1 Thẻ chiều viết hiện mọi nghĩa của từ` — Testing Library, cùng file: "谢谢" chiều viết → có "cảm ơn" và "cảm ơn bạn", không "谢谢"/"xièxie"; pass ngay thì tạm chỉ hiện `vi[0]` để thấy fail; kiểm: thấy fail
+- [x] 6.8 GREEN: implement `S9.2-AC1 Thẻ chiều viết hiện mọi nghĩa của từ` — `<ul>` mọi `vi`, trả lại phần đã đảo; kiểm: 6.5, 6.7 pass
+- [x] 6.9 RED: viết test fail cho `S9.2-AC1 Hiện đáp án` — Testing Library, cùng file, lặp cho ba chiều: bấm "Hiện đáp án" → "你好", "nǐ hǎo", "xin chào", nút "Nghe", `Audio.play` chưa gọi, không còn "Hiện đáp án"; kiểm: thấy fail
+- [x] 6.10 GREEN: implement `S9.2-AC1 Hiện đáp án` — `revealAnswer` trong hook, `components/ReviewAnswerFace.tsx` thay mặt hỏi; kiểm: 6.1–6.9 pass
+- [x] 6.11 RED: viết test fail cho `S9.2-AC1 Tắt Hiện pinyin không đổi màn ôn tập` — Testing Library, cùng file: lưu `isPinyinVisible: false` rồi mở màn, hiện đáp án → vẫn có "nǐ hǎo"; pass ngay thì tạm cho `ReviewAnswerFace` đọc `usePinyinVisibility` trong `PinyinVisibilityProvider` để thấy fail; kiểm: thấy fail
+- [x] 6.12 GREEN: implement `S9.2-AC1 Tắt Hiện pinyin không đổi màn ôn tập` — mặt đáp án luôn hiện pinyin, trả lại phần đã đảo; kiểm: 6.11 pass
 
 ## 7. Chấm, phiên và trạng thái kết thúc (design D8, D9)
 
