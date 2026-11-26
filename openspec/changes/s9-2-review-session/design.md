@@ -217,15 +217,21 @@ interface ReviewSessionState {
 ```
 
 - Tạo `ReviewService` bằng `useMemo(() => new ReviewService(), [])` như `useHome`.
-- Mount: `getReviewSession(Date.now())` một lần, chốt `items` vào state (Requirement "Thẻ nào được hỏi trong phiên": không đọc lại khi
-  thẻ tới hạn trong lúc ôn). Cờ `isActive` khi unmount như `useHome`.
+- State: `session: ReviewSession | null` (kết quả `getReviewSession`, `null` = đang nạp), `position`, `isAnswerShown`,
+  `saveErrorId: number | null`, `loadError: { errorId; isRetrying } | null`, `focusRequest`. `view` derive khi render từ các state này
+  (`load-error` ưu tiên; `ready` mà `position` vượt danh sách → `finished` với `reviewedCount = position`), không sync bằng effect.
+- Mount: `getReviewSession(Date.now())` một lần, chốt cả `session` vào state (Requirement "Thẻ nào được hỏi trong phiên": không đọc lại
+  khi thẻ tới hạn trong lúc ôn). Cờ `isActive` trong effect như `useHome`; callback sau `await` của `rate`/`retry` kiểm `isMountedRef`.
 - `revealAnswer` → `isAnswerShown = true`, `focusRequest` `answer`.
 - `rate(cardId, rating)`: chặn bấm lặp bằng `useRef<string | null>` giữ `cardId` đang/đã chấm, gán **đồng bộ** trước `await`; `cardId`
   khác thẻ hiện tại hoặc đã nằm trong ref thì bỏ qua (Requirement "Tự chấm 4 mức"). Thành công → sang thẻ kế (`focusRequest`
   `question`) hoặc `finished` (`status`). Lỗi → xóa ref để chấm lại được, `saveErrorId` tăng, thẻ giữ nguyên object ban đầu (lần chấm
   lại tính từ trạng thái trước lần lỗi), **không** đổi focus (nút vừa bấm vẫn còn và giữ focus).
 - `retry`: giữ `load-error` với `isRetrying: true` (nút "Thử lại" không biến mất nên focus không rơi), đọc lại với `now` mới; được thì
-  `focusRequest` `question` (có thẻ) hoặc `status` (rỗng); vẫn lỗi thì `errorId` tăng và `focusRequest` `retry`.
+  thay `session`, `position` về 0, xóa `loadError`, `focusRequest` `question` (`ready`) hoặc `status` (`no-cards`/`none-due`); vẫn lỗi
+  thì `errorId` tăng, `isRetrying: false` và `focusRequest` `retry`.
+- `focusRequest` = `{ target: 'question' | 'answer' | 'status' | 'retry'; id }`, `id` tăng mỗi lần yêu cầu để container dời focus cả
+  khi target lặp lại.
 - Focus chỉ dời sau thao tác của người học; lần mở màn đầu không dời focus.
 
 ### D9. Container và component (`pages/review/`)
@@ -234,22 +240,31 @@ interface ReviewSessionState {
   Trang chủ" ở đầu màn. Giữ 4 ref (mặt hỏi, mặt đáp án, thông báo trạng thái, nút "Thử lại"); một `useEffect` theo `focusRequest?.id`
   gọi `ref.current?.focus()` (đồng bộ DOM, không derive state).
 - Số prop tính cả `ref` (React 19 truyền `ref` như prop); mọi component dưới đây ≤ 4 props (`CLAUDE.md` §7: < 5).
-- `components/ReviewQuestionFace.tsx` (4 props: `item`, `counter: ReviewCounter`, `onReveal`, `ref`; `ReviewCounter = { position:
-  number; total: number }` trong `review.model.ts`): `<section tabIndex={-1} aria-labelledby="<id bộ đếm> <id nội dung>">`, bộ đếm
-  "Thẻ x / y" từ `counter`; nội dung theo `item.card.facet`: `meaning` →
+  `ReviewCounter = { position: number; total: number }` trong `review.model.ts`.
+- `components/ReviewCardCounter.tsx` (2 props: `counter`, `id?`): `<p id>` "Thẻ x / y", dùng chung cho mặt hỏi và mặt đáp án.
+- `components/ReviewQuestionFace.tsx` (4 props: `item`, `counter`, `onReveal`, `ref`): `<section tabIndex={-1} aria-labelledby="<id bộ
+  đếm> <id nội dung>">`, `ReviewCardCounter`; nội dung theo `item.card.facet` (hàm con `ReviewPrompt` trong cùng file): `meaning` →
   `word.hanzi`; `listening` → `<ListenButton audioPath={word.audio} />` (không tự phát); `writing` → `<ul>` mọi `word.vi`. Nút "Hiện đáp
   án".
-- `components/ReviewAnswerFace.tsx` (2 props: `item`, `ref`): `<section tabIndex={-1} aria-labelledby>` tiêu đề "Đáp án", `hanzi`, `pinyin`
-  (không đọc `usePinyinVisibility`), mọi `vi`, `<ListenButton>`. Thay mặt hỏi khi `isAnswerShown` (bộ đếm vẫn hiện).
-- `components/ReviewRatingButtons.tsx` (2 props: `onRate`, `saveErrorId`): 4 `<button type="button">` theo `REVIEW_RATINGS`, chữ `review:ratings.*`;
-  **không** `disabled` khi đang lưu (disabled làm rơi focus; bấm lặp đã chặn ở hook). Lỗi lưu: `<p role="alert" key={saveErrorId}>`.
+- `components/ReviewAnswerFace.tsx` (3 props: `item`, `counter`, `ref`): `<section tabIndex={-1} aria-labelledby="<id tiêu đề>">`,
+  `ReviewCardCounter` (bộ đếm vẫn hiện), tiêu đề "Đáp án", `hanzi`, `pinyin` (không đọc `usePinyinVisibility`), mọi `vi`,
+  `<ListenButton>`. Thay mặt hỏi khi `isAnswerShown`.
+- `components/ReviewRatingButtons.tsx` (2 props: `onRate: (rating) => void`, `saveErrorId: number | null`; container bọc
+  `rate(view.item.cardId, rating)`): 4 `<button type="button">` theo `REVIEW_RATINGS`, chữ `review:ratings.*`; **không** `disabled` khi
+  đang lưu (disabled làm rơi focus; bấm lặp đã chặn ở hook). Lỗi lưu: `<p role="alert" key={saveErrorId}>` khi `saveErrorId !== null`.
+- `components/ReviewHomeLink.tsx` (1 prop: `className`): `<Link to={ROUTE_PATHS.home}>` "Về Trang chủ" dùng ở trạng thái kết thúc
+  (`ReviewSessionMessage`, `ReviewLoadError`). Trình bày như nút nên ngoài Enter (mặc định của `<a>`) còn nhận **Space**: `onKeyDown`
+  chặn cuộn trang rồi `navigate(ROUTE_PATHS.home)` (TC-S9.2-AC2-17). Link "Về Trang chủ" đầu màn khi `reviewing` (`review-back-link`) là
+  `Link` thường trong container.
 - `components/ReviewSessionMessage.tsx` (2 props: `message`, `messageRef`): trạng thái rỗng/hết thẻ (`no-cards`, `none-due`,
-  `finished`). Thông báo `<p role="status" tabIndex={-1} ref={messageRef}>`, liên kết "Về Trang chủ" (`btn`). "Nút" trong spec ứng với
-  `Link` như "Vào học" của S8.1.
+  `finished`). Thông báo `<p role="status" tabIndex={-1} ref={messageRef}>`, `ReviewHomeLink` (`btn`). "Nút" trong spec ứng với `Link`
+  như "Vào học" của S8.1.
 - `components/ReviewLoadError.tsx` (4 props: `onRetry`, `isRetrying`, `messageRef`, `retryRef`): lỗi tải. Thông báo `<p role="alert"
   tabIndex={-1} ref={messageRef}>` "Không tải được thẻ ôn tập."; container đặt `key={errorId}` lên component để alert render lại mỗi
-  lần lỗi (giữ ≤ 4 props); nút "Thử lại" (`ref={retryRef}`, `aria-busy={isRetrying}`, không `disabled`), liên kết "Về Trang chủ".
+  lần lỗi (giữ ≤ 4 props); nút "Thử lại" (`ref={retryRef}`, `aria-busy={isRetrying}`, không `disabled`), `ReviewHomeLink`.
   Container ánh xạ `focusRequest` `status` → `messageRef` của component đang hiện, `retry` → `retryRef`.
+- Thông báo `role="status"` / `role="alert"` có `tabIndex={-1}` mang `id` (`useId`) và `aria-labelledby` trỏ vào chính nó, để khi nhận
+  focus tên truy cập là đúng chữ thông báo (TC-S9.2-AC2-19).
 - Viền focus: nút và link dùng `:focus-visible` toàn cục của `_base.css`, `_review.css` không thêm rule focus cho chúng. Chỉ vùng
   `tabIndex={-1}` (mặt hỏi/đáp án, thông báo) thêm `.review-face:focus, .review-message:focus` có outline cùng token (focus bằng script
   không luôn bật `:focus-visible`). Không vào thứ tự Tab vì `tabIndex={-1}`.
@@ -270,7 +285,7 @@ interface ReviewSessionState {
 | File | Import | Nhánh ❌? |
 |---|---|---|
 | `ReviewSessionContainer` | `useReviewSession`, components, `ROUTE_PATHS`, react-router `Link` | không |
-| `pages/review/components/*` (`ReviewQuestionFace`, `ReviewAnswerFace`, `ReviewRatingButtons`, `ReviewSessionMessage`, `ReviewLoadError`) | `ListenButton` (`shared/components`), `review.model`, `@csk/shared` type | không; không import service |
+| `pages/review/components/*` (`ReviewQuestionFace`, `ReviewAnswerFace`, `ReviewCardCounter`, `ReviewRatingButtons`, `ReviewHomeLink`, `ReviewSessionMessage`, `ReviewLoadError`) | `ListenButton` (`shared/components`), `review.model`, `@csk/shared` type; `ReviewHomeLink` thêm `ROUTE_PATHS`, react-router `Link`/`useNavigate` | không; không import service |
 | `pages/home/components/ReviewEntryLink` | `ROUTE_PATHS`, react-router `Link` | không |
 | `useReviewSession` | `ReviewService`, `review.model` | không |
 | `review.service.ts` | `progressStore`, `contentSource` (`core/services`), `@csk/shared`, `shared/utils/{fsrs-card,lesson-words,learning-path}.utils`, `review.model` | không; không React, không Dexie, không `ts-fsrs` trực tiếp |
@@ -296,7 +311,7 @@ interface ReviewSessionState {
 | Testing Library | `pages/review/hooks/useReviewSession.test.ts` | danh sách chốt, bấm lặp; đồng hồ chỉ giả `Date` (`vi.useFakeTimers({ toFake: ['Date'] })` + `vi.setSystemTime`), không giả `setTimeout`/`setImmediate` vì fake-indexeddb dùng chúng |
 | Testing Library | `pages/review/containers/ReviewSessionContainer.{faces,rating,states,focus,errors}.test.tsx` | mặt hỏi/đáp án, nút chấm, trạng thái, focus, lỗi; IndexedDB thật (fake-indexeddb) + `mockContentFetch`, `Audio` giả |
 | Testing Library | `pages/home/containers/HomeContainer.review.test.tsx` | nút "Ôn tập" |
-| e2e | `apps/web/e2e/E9/s9.2-*.spec.ts` + `review-session.helpers.ts` | luồng thật trên bản build |
+| e2e | `apps/web/e2e/E9/s9.2-*.spec.ts` + `review-session.helpers.ts`, `review-session-flow.helpers.ts`, `review-a11y.helpers.ts`, `review-alerts.helpers.ts` | luồng thật trên bản build (danh sách file theo task ở `tasks.md` nhóm 10) |
 
 - Helper Vitest: `src/test/review-session.fixtures.ts`: `openReviewService(lessons)` theo mẫu `openService` của
   `srs-lesson.helpers.ts` (`DexieProgressStore` DB ngẫu nhiên + `makeSource()` có `getLesson` theo bài truyền vào, `getWords` có "你好"
@@ -315,8 +330,10 @@ interface ReviewSessionState {
   khi `this.name === 'cards'`, theo cờ `sessionStorage`, mẫu `breakReviewWrites`). Bản build không có màn ẩn hay cờ. Đồng hồ: `page.clock`.
   Audio không phát được: `page.route` chặn file mp3.
 - File sao lưu mẫu cho QA chạy tay (`test-cases.md`, "Dựng thẻ khi chạy tay"): `apps/web/e2e/E9/fixtures/progress-backup/on-tap-den-han.json`
-  ("你好" nghĩa tới hạn từ hôm qua, "谢谢" nghĩa từ 3 ngày trước, "人" nghĩa còn 2 ngày, so với một ngày ghi trong mô tả PR), dùng luôn
-  trong e2e AC1 để file chắc chắn nhập được.
+  ("你" nghĩa tới hạn từ hôm qua, "谢谢" nghĩa từ 3 ngày trước, "人" nghĩa còn 2 ngày, so với đồng hồ 2026-12-01 09:00 +07 =
+  `ON_TAP_DEN_HAN_NOW` trong `review-session.helpers.ts`, ghi trong mô tả PR). Dùng từ thật "你" thay "你好" vì "你好" chỉ có trong bản
+  build e2e (`withExtraWords`), QA chạy tay trên bản thật không có. Dùng luôn trong e2e AC1 (TC-S9.2-AC1-8-tự-động) để file chắc chắn
+  nhập được. `chi-the-tu-la.json` (chỉ thẻ của từ lạ "龘龘") cho TC-S9.2-AC1-18.
 
 ## Risks / Trade-offs
 
