@@ -12,5 +12,8 @@
   "finished": "Đã ôn xong {{count}} thẻ.",
   "noCards": "Bạn chưa có thẻ ôn tập. Học xong một bài để có thẻ.",
   "noneDue": "Không có thẻ nào cần ôn lúc này.",
+  "loadError": "Không tải được thẻ ôn tập.",
+  "retry": "Thử lại",
+  "saveError": "Không lưu được kết quả. Hãy chấm lại.",
   "backHome": "Về Trang chủ"
 }

@@ -10,15 +10,11 @@
     @apply bg-sunken;
   }
 
-  .review-back-link:focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
-  }
-
   .review-title {
     @apply text-title-lg text-fg;
   }
 
-  /* Mặt hỏi/đáp án: vùng tabIndex={-1} nhận focus bằng script, nên viền focus dùng :focus. */
+  /* Mặt hỏi/đáp án, thông báo: vùng tabIndex={-1} nhận focus bằng script, nên viền focus dùng :focus. */
   .review-face {
     @apply rounded-lg border-2 border-line bg-surface text-fg;
   }
@@ -28,8 +24,13 @@
   }
 
   .review-face:focus,
-  .review-message:focus {
+  .review-message:focus,
+  .review-error[tabindex='-1']:focus {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  .review-error {
+    @apply rounded-md bg-danger-soft text-body-sm text-danger-text;
   }
 
   .review-counter {
