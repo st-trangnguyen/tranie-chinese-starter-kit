@@ -2,5 +2,15 @@
   "title": "Ôn tập",
   "counter": "Thẻ {{position}} / {{total}}",
   "showAnswer": "Hiện đáp án",
-  "answerTitle": "Đáp án"
+  "answerTitle": "Đáp án",
+  "ratings": {
+    "again": "Quên",
+    "hard": "Khó",
+    "good": "Được",
+    "easy": "Dễ"
+  },
+  "finished": "Đã ôn xong {{count}} thẻ.",
+  "noCards": "Bạn chưa có thẻ ôn tập. Học xong một bài để có thẻ.",
+  "noneDue": "Không có thẻ nào cần ôn lúc này.",
+  "backHome": "Về Trang chủ"
 }

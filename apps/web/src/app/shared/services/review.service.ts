@@ -139,7 +139,8 @@ export class ReviewService {
   }
 
   // Rule: (S9.2-AC1) chỉ hỏi thẻ có từ trong app; phiên gồm các thẻ đó đến hạn lúc `now`, xếp
-  // bằng `compareSessionCards`. (S9.2-AC1, S9.2-AC3) còn thẻ được hỏi mà không thẻ nào đến hạn
+  // bằng `compareSessionCards`. (S9.2-AC1) không còn thẻ được hỏi (chưa có thẻ, hoặc chỉ có thẻ
+  // của từ lạ) → `no-cards`. (S9.2-AC1, S9.2-AC3) còn thẻ được hỏi mà không thẻ nào đến hạn
   // → `none-due`.
   selectReviewSession(
     cards: readonly ReviewCard[],
@@ -153,10 +154,13 @@ export class ReviewService {
         ? []
         : [{ cardId: reviewCardId(card.wordId, card.facet), card, word }];
     });
+    if (askable.length === 0) {
+      return { status: 'no-cards' };
+    }
     const items = askable
       .filter((item) => this.isCardDue(item.card, now))
       .toSorted((a, b) => this.compareSessionCards(a, b, positions));
-    if (askable.length > 0 && items.length === 0) {
+    if (items.length === 0) {
       return { status: 'none-due' };
     }
     return { status: 'ready', items };

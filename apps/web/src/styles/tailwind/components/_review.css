@@ -1,6 +1,19 @@
 /* Màn ôn tập — S9.2 (design D9). Chỉ token semantic để tự đổi theo theme tối. */
 
 @layer components {
+  .review-back-link {
+    @apply inline-flex min-h-11 min-w-11 items-center rounded-md px-sm text-body font-semibold text-fg underline underline-offset-4;
+    @apply transition-colors;
+  }
+
+  .review-back-link:hover {
+    @apply bg-sunken;
+  }
+
+  .review-back-link:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
   .review-title {
     @apply text-title-lg text-fg;
   }
@@ -10,7 +23,12 @@
     @apply rounded-lg border-2 border-line bg-surface text-fg;
   }
 
-  .review-face:focus {
+  .review-message {
+    @apply text-title text-fg;
+  }
+
+  .review-face:focus,
+  .review-message:focus {
     @apply outline-2 outline-offset-2 outline-accent;
   }
 
@@ -32,5 +50,11 @@
 
   .review-meaning {
     @apply text-title text-fg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-back-link {
+      @apply transition-none;
+    }
   }
 }
