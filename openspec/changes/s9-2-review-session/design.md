@@ -145,6 +145,9 @@ giữ method Phần 2 trong service ủy quyền sang đó.
 Tie-break cuối của `compareSessionCards` (Q1–Q4 đều bằng, chỉ xảy ra khi hai `wordId` khác nhau cùng `hanzi` đều ngoài lộ trình) là so
 `reviewCardId` theo code point, chỉ để thứ tự xác định; không phải quy tắc nghiệp vụ mới.
 
+So theo code point dùng `compareCodePoints(a, b)` trong `shared/utils/code-point.utils.ts` (pure, leaf, không import gì): `hanzi` của
+từ ngoài lộ trình (V4, trong `compareWordPositions`) và `cardId` ở tie-break cuối của `compareSessionCards`.
+
 **Phần 3 (use case, public)**:
 
 - `getReviewSession(now = Date.now()): Promise<ReviewSession>`: `Promise.all` đọc thẻ, lộ trình, danh sách từ; nạp các bài theo
@@ -288,10 +291,11 @@ interface ReviewSessionState {
 | `pages/review/components/*` (`ReviewQuestionFace`, `ReviewAnswerFace`, `ReviewCardCounter`, `ReviewRatingButtons`, `ReviewHomeLink`, `ReviewSessionMessage`, `ReviewLoadError`) | `ListenButton` (`shared/components`), `review.model`, `@csk/shared` type; `ReviewHomeLink` thêm `ROUTE_PATHS`, react-router `Link`/`useNavigate` | không; không import service |
 | `pages/home/components/ReviewEntryLink` | `ROUTE_PATHS`, react-router `Link` | không |
 | `useReviewSession` | `ReviewService`, `review.model` | không |
-| `review.service.ts` | `progressStore`, `contentSource` (`core/services`), `@csk/shared`, `shared/utils/{fsrs-card,lesson-words,learning-path}.utils`, `review.model` | không; không React, không Dexie, không `ts-fsrs` trực tiếp |
+| `review.service.ts` | `progressStore`, `contentSource` (`core/services`), `@csk/shared`, `shared/utils/{code-point,fsrs-card,learning-path,lesson-words}.utils`, `review.model` | không; không React, không Dexie, không `ts-fsrs` trực tiếp |
 | `srs.service.ts` (refactor) | thêm `fsrs-card.utils`, `lesson-words.utils`; bỏ `ts-fsrs` | không |
 | `shared/utils/fsrs-card.utils.ts` | `ts-fsrs`, `@csk/shared` type, `review.model` type | không; không import service |
 | `shared/utils/lesson-words.utils.ts` | `@csk/shared` type | không |
+| `shared/utils/code-point.utils.ts` | không import gì | không; leaf |
 
 ### D12. Dữ liệu ngoài cần Zod
 
