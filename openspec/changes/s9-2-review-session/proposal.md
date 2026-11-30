@@ -179,6 +179,9 @@ Quyết định ba đề xuất, chờ người thật xác nhận (chi tiết �
   chỉ chấm một lần" (ba đề xuất, chờ người thật xác nhận)
 - [x] **Focus sau "Thử lại" ở màn lỗi tải (QA)?** → có, thêm vào bảng focus: đọc được thì mặt hỏi thẻ đầu tiên; không có thẻ để hỏi thì
   thông báo trạng thái; vẫn lỗi thì giữ ở "Thử lại". Scenario "Focus sau khi Thử lại" (ba đề xuất, chờ người thật xác nhận)
+- [x] Scenario "Thẻ của từ không có trong app" trung tính trạng thái thẻ để khớp file mẫu the-tu-la.json (thẻ đã chấm, quá hạn) → điều
+  kiện đầu đổi thành "một thẻ chiều nghĩa đã đến hạn của một từ không có trong nội dung app", kết quả đổi thành "giữ nguyên như trước phiên
+  (mọi trường không đổi)"; quy tắc bỏ qua, phạm vi và AC1 không đổi (ba đề xuất, chờ người thật xác nhận)
 - [x] **Thời gian ôn có tính vào phút học hôm nay / streak?** → không ở S9.2: spec `daily-study-time` coi mọi màn ngoài màn bài là không
   tính; đổi sẽ sửa S8.1/S8.3, để story riêng nếu cần (ba đề xuất, chờ người thật xác nhận)
 

@@ -79,10 +79,10 @@ Hệ thống MUST NOT hỏi thẻ của từ không có trong nội dung app (v�
 nguyên, không tính vào tổng "Thẻ x / y", không làm hiện thông báo lỗi, và các thẻ khác vẫn được hỏi.
 
 #### Scenario: S9.2-AC1 Thẻ của từ không có trong app không được hỏi
-- **WHEN** người học có thẻ "你好" chiều nghĩa ở trạng thái "mới" và một thẻ chiều nghĩa ở trạng thái "mới" của một từ không có trong nội
-  dung app (đến từ file sao lưu), rồi mở màn ôn tập
+- **WHEN** người học có thẻ "你好" chiều nghĩa ở trạng thái "mới" và một thẻ chiều nghĩa đã đến hạn của một từ không có trong nội dung
+  app (đến từ file sao lưu), rồi mở màn ôn tập
 - **THEN** màn hiện "Thẻ 1 / 1" với thẻ "你好"
-- **AND** sau phiên, thẻ của từ không có trong app vẫn còn, giữ nguyên trạng thái "mới"
+- **AND** sau phiên, thẻ của từ không có trong app vẫn còn, giữ nguyên như trước phiên (mọi trường không đổi)
 
 #### Scenario: S9.2-AC1 Thẻ đọc không được thì bỏ qua thẻ đó
 - **WHEN** người học có thẻ "你好" chiều nghĩa và thẻ "谢谢" chiều nghĩa cùng đến hạn, nhưng thẻ "谢谢" đã lưu không đọc được, rồi mở màn ôn tập
