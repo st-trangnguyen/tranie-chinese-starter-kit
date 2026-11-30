@@ -138,7 +138,7 @@ Test Testing Library của nhóm 6–8 render `ReviewSessionContainer` ở `/rev
 - [x] 11.1 Docs thuần (miễn test-first): cập nhật `docs/03-architecture.md` (cây thư mục `pages/review/`, route `/review-session`; §4 thêm `review.service` (S9.2: Phần 1/2/3 như design D4), sửa dòng `srs.service` "file duy nhất import `ts-fsrs`" thành `shared/utils/fsrs-card.utils.ts`; §6.3 thêm `saveCard`, bỏ dòng "S9.2 (chưa có)"); kiểm: `grep -n "review-session\|saveCard\|fsrs-card.utils" docs/03-architecture.md` có kết quả
 - [x] 11.2 Self-review theo `CLAUDE.md` §0, §2, §7: `ts-fsrs` chỉ import trong `fsrs-card.utils.ts`; component không import service; `ReviewService` không import `SrsService`; không `any`/`eslint-disable`; file < 300 dòng (`srs.service.ts`, `review.service.ts`, `progress-store.service.ts`); kiểm: `grep -rln "from 'ts-fsrs'" apps/web/src` chỉ ra `fsrs-card.utils.ts`, `wc -l` các file trên < 300
 - [x] 11.3 Kiểm tra toàn bộ: `pnpm typecheck && pnpm lint && pnpm test:run && pnpm content:check`, `pnpm --filter @csk/web build && pnpm --filter @csk/web check:fonts`, `pnpm e2e`; kiểm: tất cả pass, ghi kết quả thật vào mô tả PR
-- [ ] 11.4 Screenshot màn ôn tập (mặt hỏi, mặt đáp án, hết thẻ) và Trang chủ có nút "Ôn tập" ở 375×812 và 1280×800, sáng và tối, đẩy lên nhánh `pr-assets`; kiểm: ảnh nhúng trong mô tả PR theo `.github/pull_request_template.md`
+- [x] 11.4 Screenshot màn ôn tập (mặt hỏi, mặt đáp án, hết thẻ) và Trang chủ có nút "Ôn tập" ở 375×812 và 1280×800, sáng và tối, đẩy lên nhánh `pr-assets`; kiểm: ảnh nhúng trong mô tả PR theo `.github/pull_request_template.md`
 
 ## Workflow follow-up
 
