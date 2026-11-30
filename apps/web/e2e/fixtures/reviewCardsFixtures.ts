@@ -171,7 +171,7 @@ export const REVIEW_CONTENT_ROOT: ContentRoot = {
 
 /** Từ dùng trong bài mẫu nhưng không có trong `words.json` thật. */
 const EXTRA_WORD_SEEDS = [
-  { id: '你好', pinyin: 'nǐhǎo', vi: ['xin chào'] },
+  { id: '你好', pinyin: 'nǐ hǎo', vi: ['xin chào'] },
   { id: '妈', pinyin: 'mā', vi: ['mẹ'] },
   { id: '马', pinyin: 'mǎ', vi: ['ngựa'] },
 ] as const;

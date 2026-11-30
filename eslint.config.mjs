@@ -160,6 +160,14 @@ export default [
     },
   },
   {
+    // Adapter duy nhất của `ts-fsrs`: `Card` và tham số của thư viện dùng key snake_case
+    // (scheduled_days, last_review, enable_fuzz…). Biến/hàm vẫn phải camelCase.
+    files: ['apps/web/src/app/shared/utils/fsrs-card.utils.ts'],
+    rules: {
+      camelcase: [2, { properties: 'never' }],
+    },
+  },
+  {
     // Test files and test infrastructure.
     files: [
       '**/*.{test,spec}.{ts,tsx}',

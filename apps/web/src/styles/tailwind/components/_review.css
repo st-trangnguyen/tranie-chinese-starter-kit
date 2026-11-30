@@ -1,0 +1,61 @@
+/* Màn ôn tập — S9.2 (design D9). Chỉ token semantic để tự đổi theo theme tối. */
+
+@layer components {
+  .review-back-link {
+    @apply inline-flex min-h-11 min-w-11 items-center rounded-md px-sm text-body font-semibold text-fg underline underline-offset-4;
+    @apply transition-colors;
+  }
+
+  .review-back-link:hover {
+    @apply bg-sunken;
+  }
+
+  .review-title {
+    @apply text-title-lg text-fg;
+  }
+
+  /* Mặt hỏi/đáp án, thông báo: vùng tabIndex={-1} nhận focus bằng script, nên viền focus dùng :focus. */
+  .review-face {
+    @apply rounded-lg border-2 border-line bg-surface text-fg;
+  }
+
+  .review-message {
+    @apply text-title text-fg;
+  }
+
+  .review-face:focus,
+  .review-message:focus,
+  .review-error[tabindex='-1']:focus {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  .review-error {
+    @apply rounded-md bg-danger-soft text-body-sm text-danger-text;
+  }
+
+  .review-counter {
+    @apply text-body-sm text-fg-muted;
+  }
+
+  .review-hanzi {
+    @apply text-hanzi-xl text-fg;
+  }
+
+  .review-answer-title {
+    @apply text-title text-fg;
+  }
+
+  .review-pinyin {
+    @apply text-fg-muted;
+  }
+
+  .review-meaning {
+    @apply text-title text-fg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-back-link {
+      @apply transition-none;
+    }
+  }
+}

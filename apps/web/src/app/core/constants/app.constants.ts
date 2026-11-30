@@ -8,6 +8,7 @@ export const ROUTE_PATHS = {
   onboarding: '/onboarding',
   learningPaths: '/learning-paths',
   settings: '/settings',
+  reviewSession: '/review-session',
   lesson: (lessonId: string): string => `/lessons/${lessonId}`,
   placementTest: (unitId: string): string => `/units/${unitId}/placement-test`,
   strokeOrder: (character: string): string =>

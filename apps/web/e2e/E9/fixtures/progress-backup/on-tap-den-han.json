@@ -1,0 +1,58 @@
+{
+  "format": "tranie-chinese-progress",
+  "formatVersion": 2,
+  "exportedOn": "2026-11-30",
+  "settings": {
+    "dailyGoalMinutes": 15,
+    "hasCompletedOnboarding": true,
+    "defaultAudioSpeed": "normal",
+    "isPinyinVisible": true
+  },
+  "lessonProgress": [],
+  "dailyStats": [],
+  "cards": [
+    {
+      "wordId": "你",
+      "facet": "meaning",
+      "state": "review",
+      "due": 1796004000000,
+      "stability": 3.17,
+      "difficulty": 5.28,
+      "elapsedDays": 0,
+      "scheduledDays": 3,
+      "learningSteps": 0,
+      "reps": 1,
+      "lapses": 0,
+      "lastReview": 1795744800000
+    },
+    {
+      "wordId": "谢谢",
+      "facet": "meaning",
+      "state": "review",
+      "due": 1795831200000,
+      "stability": 3.17,
+      "difficulty": 5.28,
+      "elapsedDays": 0,
+      "scheduledDays": 3,
+      "learningSteps": 0,
+      "reps": 1,
+      "lapses": 0,
+      "lastReview": 1795572000000
+    },
+    {
+      "wordId": "人",
+      "facet": "meaning",
+      "state": "review",
+      "due": 1796263200000,
+      "stability": 3.17,
+      "difficulty": 5.28,
+      "elapsedDays": 0,
+      "scheduledDays": 3,
+      "learningSteps": 0,
+      "reps": 1,
+      "lapses": 0,
+      "lastReview": 1796004000000
+    }
+  ],
+  "writtenCharacters": []
+}

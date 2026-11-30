@@ -149,6 +149,16 @@ export class DexieProgressStore implements ProgressStore {
     return this.enqueueWrite(() => this.writeNewCards(cards));
   }
 
+  saveCard(card: ReviewCard): Promise<void> {
+    // Một `put` theo khóa thẻ: ghi lỗi thì dòng cũ còn nguyên.
+    return this.enqueueWrite(async () => {
+      await this.db.cards.put({
+        ...card,
+        id: reviewCardId(card.wordId, card.facet),
+      });
+    });
+  }
+
   async getWrittenCharacters(): Promise<string[]> {
     await this.pendingWrites;
     const rows = await this.db.writtenCharacters.toArray();

@@ -29,6 +29,7 @@ const unavailableStore: ProgressStore = {
   importAll: unavailable,
   getAllCards: unavailable,
   addNewCards: unavailable,
+  saveCard: unavailable,
   getWrittenCharacters: unavailable,
   addWrittenCharacter: unavailable,
 };
